@@ -1,0 +1,12 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+    tmpDir: var/phpstan
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        - identifier: varTag.nativeType
+          path: src/Module/AbstractModule.php

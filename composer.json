@@ -1,0 +1,42 @@
+{
+    "name": "tldev/dspy-bundle",
+    "description": "DSPy prompt optimization framework for Symfony — declarative LLM programming with automatic prompt optimization",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "ai", "llm", "dspy", "prompt-optimization", "anthropic", "claude"],
+    "require": {
+        "php": ">=8.4",
+        "symfony/ai-platform": "^0.6",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/console": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/http-kernel": "^6.4 || ^7.0"
+    },
+    "require-dev": {
+        "mockery/mockery": "^1.6",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0",
+        "rector/rector": "^2.0",
+        "symplify/easy-coding-standard": "^12.0",
+        "symfony/ai-anthropic-platform": "^0.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tldev\\DspyBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tldev\\DspyBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
