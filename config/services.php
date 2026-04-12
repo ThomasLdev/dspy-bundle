@@ -18,6 +18,7 @@ return static function (ContainerConfigurator $container): void {
     // Auto-register all classes in src/
     $services->load('Tldev\\DspyBundle\\', '../src/')
         ->exclude('../src/DspyBundle.php')
+        ->exclude('../src/Metric/')
     ;
 
     // Interface aliases for default implementations

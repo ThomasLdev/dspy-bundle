@@ -9,6 +9,7 @@ use Tldev\DspyBundle\Dataset\Example;
 use Tldev\DspyBundle\Metric\MetricInterface;
 use Tldev\DspyBundle\Module\AbstractModule;
 use Tldev\DspyBundle\Module\Middleware\TracingMiddleware;
+use Tldev\DspyBundle\Optimizer\Enum\OptimizerStrategy;
 
 /**
  * BootstrapFewShot optimizer.
@@ -170,5 +171,17 @@ final readonly class BootstrapFewShot implements OptimizerInterface
         }
 
         return $demos;
+    }
+
+    public static function supports(OptimizerStrategy $strategy): bool
+    {
+        return OptimizerStrategy::BootstrapFewShot === $strategy;
+    }
+
+    public function withConfiguration(OptimizerConfiguration $configuration): self
+    {
+        return new self(
+
+        );
     }
 }
