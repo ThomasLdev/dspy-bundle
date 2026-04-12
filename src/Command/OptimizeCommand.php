@@ -19,6 +19,7 @@ use Tldev\DspyBundle\Module\Predict;
 use Tldev\DspyBundle\Optimizer\BootstrapFewShot;
 use Tldev\DspyBundle\Optimizer\Mipro;
 use Tldev\DspyBundle\Optimizer\OptimizerInterface;
+use Tldev\DspyBundle\Service\ModuleOptimizer;
 use Tldev\DspyBundle\Storage\JsonFileStorage;
 
 #[AsCommand(
@@ -28,9 +29,7 @@ use Tldev\DspyBundle\Storage\JsonFileStorage;
 final class OptimizeCommand extends Command
 {
     public function __construct(
-        private readonly LlmInterface $llm,
-        private readonly MetricInterface $metric,
-        private readonly DatasetLoaderInterface $datasetLoader,
+        private readonly ModuleOptimizer $moduleOptimizer
     ) {
         parent::__construct();
     }
@@ -49,7 +48,7 @@ final class OptimizeCommand extends Command
             ->addOption('train-ratio', null, InputOption::VALUE_REQUIRED, 'Train/eval split ratio', '0.75');
     }
 
-    // TODO : the command should only be a convenient way of calling the interface, it should not implement anyway. What we want is a 'ModuleOptimizer' (naming to be defined) that will be the service that the command calls with the required parameters.
+    // TODO : the command should only be a convenient way of calling the interface, it should not implement any real logic. What we want is a 'ModuleOptimizer' (naming to be defined) that will be the service that the command calls with the required parameters.
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);

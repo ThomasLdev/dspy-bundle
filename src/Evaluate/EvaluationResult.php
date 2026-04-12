@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace Tldev\DspyBundle\Evaluate;
 
+use function array_sum;
+use function count;
+use function max;
+use function min;
+
 final readonly class EvaluationResult
 {
     /**
@@ -20,7 +25,7 @@ final readonly class EvaluationResult
             return 0.0;
         }
 
-        return array_sum($this->scores) / \count($this->scores);
+        return array_sum($this->scores) / count($this->scores);
     }
 
     /**
@@ -33,7 +38,7 @@ final readonly class EvaluationResult
 
     public function count(): int
     {
-        return \count($this->scores);
+        return count($this->scores);
     }
 
     public function minScore(): float

@@ -8,18 +8,23 @@ use Tldev\DspyBundle\Dataset\Dataset;
 use Tldev\DspyBundle\Metric\MetricInterface;
 use Tldev\DspyBundle\Module\ModuleInterface;
 
-final class Evaluator
+final readonly class Evaluator
 {
-    public function evaluate(
-        ModuleInterface $module,
-        Dataset $dataset,
-        MetricInterface $metric,
-    ): EvaluationResult {
+    public function __construct(
+        private ModuleInterface $module,
+        private Dataset $dataset,
+        private MetricInterface $metric,
+    )
+    {
+    }
+
+    public function evaluate(): EvaluationResult
+    {
         $scores = [];
 
-        foreach ($dataset as $example) {
-            $prediction = $module->forward($example->inputs());
-            $scores[] = $metric->score($example, $prediction);
+        foreach ($this->dataset as $example) {
+            $prediction = $this->module->forward($example->inputs());
+            $scores[] = $this->metric->score($example, $prediction);
         }
 
         return new EvaluationResult($scores);

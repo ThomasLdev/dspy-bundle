@@ -10,6 +10,7 @@ use Tldev\DspyBundle\Metric\MetricInterface;
 use Tldev\DspyBundle\Module\AbstractModule;
 use Tldev\DspyBundle\Optimizer\CandidateGenerator\DemoCandidateGenerator;
 use Tldev\DspyBundle\Optimizer\CandidateGenerator\InstructionProposer;
+use Tldev\DspyBundle\Optimizer\Enum\OptimizerStrategy;
 use Tldev\DspyBundle\Optimizer\Search\RandomSearch;
 use Tldev\DspyBundle\Optimizer\Search\SearchStrategyInterface;
 
@@ -89,5 +90,10 @@ final readonly class Mipro implements OptimizerInterface
         $optimized->setDemos($result->bestDemos);
 
         return $optimized;
+    }
+
+    public static function supports(OptimizerStrategy $strategy): bool
+    {
+        return OptimizerStrategy::Mipro === $strategy;
     }
 }
